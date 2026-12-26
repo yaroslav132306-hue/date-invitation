@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Небольшое приглашение</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{color-scheme:light;--bg:#f6eee8;--paper:#fffaf6;--ink:#402d36;--muted:#806a70;--accent:#9b475b;--line:#e9d8d4}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 10% 5%,#fbd9cc,transparent 55%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px}.card{width:min(100%,460px);background:var(--paper);border:1px solid white;box-shadow:0 20px 70px #803f4420;border-radius:30px;padding:28px 22px}h1{font:normal clamp(31px,9vw,43px)/1.1 Georgia,serif;margin:5px 0 20px;letter-spacing:-.035em}p{color:var(--muted);margin:0 0 20px}button,input{font:inherit;color:inherit}button,input:not([type=radio]){min-width:0;border-radius:13px;padding:14px;border:1px solid var(--line);background:white;width:100%}button{cursor:pointer;background:var(--accent);color:white;border-color:transparent;font-weight:650;margin-top:10px}button.alt{background:#f5e5e2;color:#71414f}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b86f80;outline-offset:3px}label{display:block;font-size:14px;font-weight:600}#name{margin:10px 0 5px}.hidden{display:none!important}.group{border:1px solid var(--line);border-radius:19px;padding:16px;background:#fffdfb;margin-bottom:12px}h2{font:normal 24px/1.2 Georgia,serif;margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fields label{min-width:0;color:var(--muted);font-size:12px}.fields input{display:block;margin-top:6px;padding:11px 8px;font-size:15px;min-height:48px}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.option{position:relative;cursor:pointer}.option input{position:absolute;opacity:0;width:1px;height:1px}.option span{display:flex;align-items:center;justify-content:center;min-height:62px;padding:10px 8px;text-align:center;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:12px;transition:background .15s,border-color .15s}.option input:checked+span{background:#f7e5e8;border-color:var(--accent);color:#873649}.option input:focus-visible+span{outline:3px solid #b86f80;outline-offset:2px}.mapbox{width:100%;height:270px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#eee8e3;display:block;margin:10px 0 0}.map-search{background:#f5e5e2;color:#71414f;font-size:14px;padding:10px}#place{padding:12px;font-size:14px}.submit{padding:16px;margin-top:5px}.summary{white-space:pre-line}@media(max-width:360px){.card{padding:23px 16px}.group{padding:12px}.fields input{font-size:14px}.option span{font-size:13px}}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 10% 5%,#fbd9cc,transparent 55%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px}.card{width:min(100%,460px);background:var(--paper);border:1px solid white;box-shadow:0 20px 70px #803f4420;border-radius:30px;padding:28px 22px}h1{font:normal clamp(31px,9vw,43px)/1.1 Georgia,serif;margin:5px 0 20px;letter-spacing:-.035em}p{color:var(--muted);margin:0 0 20px}button,input{font:inherit;color:inherit}button,input:not([type=radio]){min-width:0;border-radius:13px;padding:14px;border:1px solid var(--line);background:white;width:100%}button{cursor:pointer;background:var(--accent);color:white;border-color:transparent;font-weight:650;margin-top:10px}button.alt{background:#f5e5e2;color:#71414f}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b86f80;outline-offset:3px}label{display:block;font-size:14px;font-weight:600}#name{margin:10px 0 5px}.hidden{display:none!important}.group{border:1px solid var(--line);border-radius:19px;padding:16px;background:#fffdfb;margin-bottom:12px}h2{font:normal 24px/1.2 Georgia,serif;margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fields label{min-width:0;color:var(--muted);font-size:12px}.fields input{display:block;margin-top:6px;padding:11px 8px;font-size:15px;min-height:48px}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.option{position:relative;cursor:pointer}.option input{position:absolute;opacity:0;width:1px;height:1px}.option span{display:flex;align-items:center;justify-content:center;min-height:62px;padding:10px 8px;text-align:center;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:12px;transition:background .15s,border-color .15s}.option input:checked+span{background:#f7e5e8;border-color:var(--accent);color:#873649}.option input:focus-visible+span{outline:3px solid #b86f80;outline-offset:2px}.mapbox{width:100%;height:270px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#eee8e3;display:block;margin:10px 0 0}.map-search{background:#f5e5e2;color:#71414f;font-size:14px;padding:10px}#place{padding:12px;font-size:14px}.submit{padding:16px;margin-top:5px}.summary{white-space:pre-line}.map-status{font-size:12px;color:var(--muted);margin:8px 0 0}.contact-profile{display:block;background:#f5e5e2;border-radius:14px;padding:16px;color:#71414f;text-decoration:none;font-weight:650;margin:0 0 16px}.contact-fields label{margin:14px 0 6px}.contact-fields select{width:100%;font:inherit;padding:14px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink)}.consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);font-weight:400;margin:18px 0}.consent input{width:18px!important;height:18px;flex:none;margin:2px 0;padding:0!important;accent-color:var(--accent)}.action-link{display:block;text-align:center;text-decoration:none;background:#f5e5e2;color:#71414f;border-radius:13px;padding:14px;margin-top:10px;font-weight:650}.error{font-size:13px;color:var(--accent);margin:8px 0 0}@media(max-width:360px){.card{padding:23px 16px}.group{padding:12px}.fields input{font-size:14px}.option span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -32,31 +33,96 @@
 <div class="group"><h2>Где встретимся?</h2>
 <input id="place" aria-label="Название места или адрес" placeholder="Название места или адрес" required maxlength="200" autocomplete="off">
 <button type="button" class="map-search" id="search-map">Найти на карте</button>
-<iframe id="map" class="mapbox" title="Яндекс Карты" loading="lazy" allowfullscreen></iframe>
+<div id="map" class="mapbox" aria-label="Карта выбора места встречи"></div>
+<p id="map-status" class="map-status hidden" aria-live="polite"></p>
 </div>
-<button class="submit">Согласовать встречу</button>
+<button class="submit">Продолжить</button>
 </form>
 </section>
-<section id="end" class="hidden"><h1 id="title"></h1><p id="message" class="summary"></p><button id="share" class="hidden">Поделиться ответом</button></section>
+<section id="contacts" class="hidden">
+<h1>Обменяемся контактами?</h1>
+<a class="contact-profile" href="https://t.me/ygragh" target="_blank" rel="noopener">Мой Telegram: @ygragh</a>
+<form id="contactform" class="contact-fields">
+<label for="contact-type">Где удобно общаться?</label><select id="contact-type"><option value="Telegram">Telegram</option><option value="ВКонтакте">ВКонтакте</option><option value="Телефон">Телефон</option><option value="Другое">Другое</option></select>
+<label for="contact">Твой контакт</label><input id="contact" required maxlength="120" placeholder="@username" autocomplete="off">
+<label class="consent"><input type="checkbox" id="consent" required><span>Согласна передать имя, контакт и выбранные детали встречи организатору через Telegram.</span></label>
+<button id="send" type="submit">Подготовить анкету</button><p id="send-error" class="error hidden" role="alert"></p>
+</form></section>
+<section id="end" class="hidden"><h1 id="title"></h1><p id="message" class="summary"></p><button id="share" class="hidden">Скопировать анкету</button><a id="telegram-link" class="action-link hidden" target="_blank" rel="noopener">Открыть Telegram</a></section>
 </main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let nameValue='',answer='';
-function show(id){for(const section of ['one','intro','two','end'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)}
+let nameValue='',answer='',map,marker,point,planData;
+const botUsername='ygragh_invitation_bot';
+const geocoder='https://photon.komoot.io';
+let lookupTimer,lookupVersion=0;
+function show(id){for(const section of ['one','intro','two','contacts','end'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)}
 function finish(title,message){$('title').textContent=title;$('message').textContent=message;show('end')}
 const now=new Date();$('date').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-const widgetUrl='https://yandex.ru/map-widget/v1/';
+function mapStatus(text){$('map-status').textContent=text;$('map-status').classList.toggle('hidden',!text)}
 function initMap(){
-  if(!$('map').getAttribute('src')) $('map').src=widgetUrl+'?ll=37.62%2C55.75&z=5&l=map';
+  if(map){map.invalidateSize();return}
+  if(!window.L){mapStatus('Карта недоступна. Введи адрес.');return}
+  map=L.map('map',{scrollWheelZoom:false}).setView([54.19,37.62],11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  map.on('click',e=>choosePoint(e.latlng));
 }
-$('search-map').onclick=()=>{
-  const place=$('place').value.trim();
-  if(!place){$('place').reportValidity();return;}
-  $('map').src=widgetUrl+'?mode=search&text='+encodeURIComponent(place);
+function markPoint(latlng){
+  point={lat:latlng.lat,lng:latlng.lng};
+  if(marker)marker.setLatLng(latlng);else marker=L.marker(latlng).addTo(map);
+}
+function addressOf(properties){
+  const street=[properties.street,properties.housenumber].filter(Boolean).join(' ');
+  return [...new Set([properties.name,street,properties.city||properties.town||properties.village||properties.county,properties.state].filter(Boolean))].join(', ');
+}
+function choosePoint(latlng){
+  markPoint(latlng);clearTimeout(lookupTimer);const version=++lookupVersion;
+  $('place').value='';mapStatus('Определяем адрес…');
+  lookupTimer=setTimeout(async()=>{
+    try{
+      const query=new URLSearchParams({lat:latlng.lat,lon:latlng.lng,limit:1});
+      const response=await fetch(geocoder+'/reverse?'+query);
+      if(!response.ok)throw Error('geocoder');
+      const result=(await response.json()).features?.[0]?.properties;
+      if(version!==lookupVersion)return;
+      const address=result&&addressOf(result);
+      $('place').value=address||`${latlng.lat.toFixed(5)}, ${latlng.lng.toFixed(5)}`;
+      mapStatus(address?'':'Адрес не найден. Можно уточнить вручную.');
+    }catch{if(version===lookupVersion){$('place').value=`${latlng.lat.toFixed(5)}, ${latlng.lng.toFixed(5)}`;mapStatus('Адрес недоступен. Можно уточнить вручную.')}}
+  },450);
+}
+$('place').oninput=()=>{clearTimeout(lookupTimer);lookupVersion++;point=null;if(marker&&map)map.removeLayer(marker);marker=null;mapStatus('')};
+$('search-map').onclick=async()=>{
+  const place=$('place').value.trim();if(!place||!map)return;
+  clearTimeout(lookupTimer);const version=++lookupVersion;mapStatus('Ищем место…');
+  try{
+    const query=new URLSearchParams({q:place,limit:1});const response=await fetch(geocoder+'/api?'+query);
+    if(!response.ok)throw Error('geocoder');const result=(await response.json()).features?.[0];
+    if(version!==lookupVersion)return;
+    if(!result){mapStatus('Место не найдено.');return}
+    const [lng,lat]=result.geometry.coordinates;markPoint({lat,lng});map.setView([lat,lng],16);$('place').value=addressOf(result.properties)||place;mapStatus('');
+  }catch{if(version===lookupVersion)mapStatus('Поиск недоступен. Можно оставить адрес вручную.')}
 };
 $('first').onsubmit=e=>{e.preventDefault();if(e.submitter.value==='taken')return finish('Всё понимаю','Извини за беспокойство. Желаю вам счастья!');show('intro')};
 $('nameform').onsubmit=e=>{e.preventDefault();nameValue=$('name').value.trim();if(!nameValue){$('name').focus();return}show('two');initMap()};
-$('plan').onsubmit=e=>{e.preventDefault();const place=$('place').value.trim();if(!place){$('place').focus();return}const date=$('date').value.split('-').reverse().join('.');const time=$('time').value;const theme=document.querySelector('input[name="theme"]:checked').value;const mapLink='https://yandex.ru/maps/?text='+encodeURIComponent(place);const details=`${date}, ${time}\n${theme}\n${place}`;answer=`${nameValue}\n${details}${mapLink?'\n'+mapLink:''}`;finish('Договорились!',details);$('share').classList.remove('hidden')};
-$('share').onclick=async()=>{try{if(navigator.share)await navigator.share({text:answer});else{await navigator.clipboard.writeText(answer);$('share').textContent='Ответ скопирован'}}catch(e){if(e.name!=='AbortError')window.prompt('Скопируй ответ',answer)}};
+$('plan').onsubmit=e=>{
+  e.preventDefault();const place=$('place').value.trim();if(!place){$('place').focus();return}
+  planData={name:nameValue,date:$('date').value,time:$('time').value,theme:document.querySelector('input[name="theme"]:checked').value,place,point};
+  show('contacts');
+};
+$('contact-type').onchange=()=>{const type=$('contact-type').value;$('contact').placeholder=type==='Telegram'?'@username':type==='Телефон'?'+7 900 000-00-00':'Профиль или контакт';$('contact').type=type==='Телефон'?'tel':'text'};
+$('contactform').onsubmit=async e=>{
+  e.preventDefault();const contact=$('contact').value.trim();if(!contact){$('contact').focus();return}
+  const data={...planData,contactType:$('contact-type').value,contact,consent:true};
+  const date=data.date.split('-').reverse().join('.');
+  const mapLink=data.point?`https://www.openstreetmap.org/?mlat=${data.point.lat.toFixed(6)}&mlon=${data.point.lng.toFixed(6)}#map=17/${data.point.lat.toFixed(6)}/${data.point.lng.toFixed(6)}`:'';
+  answer=`Анкета на свидание\nИмя: ${data.name}\nДата и время: ${date}, ${data.time}\nФормат: ${data.theme}\nМесто: ${data.place}\nКонтакт (${data.contactType}): ${data.contact}${mapLink?'\n'+mapLink:''}`;
+  const telegram=$('telegram-link');telegram.href='https://t.me/'+botUsername+'?text='+encodeURIComponent(answer);telegram.textContent='Отправить боту в Telegram';telegram.classList.remove('hidden');
+  $('share').classList.remove('hidden');
+  finish('До встречи!','Анкета готова к отправке в Telegram.');
+};
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(answer);$('share').textContent='Анкета скопирована'}catch{window.prompt('Скопируй анкету',answer)}};
 </script>
 </body></html>
+
