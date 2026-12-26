@@ -42,17 +42,18 @@
 </section>
 <section id="contacts" class="hidden">
 <h1>Оставишь свой контакт?</h1><p>Номер телефона, Telegram или ВКонтакте — как тебе удобнее.</p><form id="contactform" class="contact-fields"><input id="contact" aria-label="Твой контакт" required maxlength="120" placeholder="Номер телефона, @username или ссылка" autocomplete="off">
-<label class="consent"><input type="checkbox" id="consent" required><span>Согласна передать имя, контакт и выбранные детали встречи организатору через Telegram.</span></label>
-<button id="send" type="submit">Подготовить анкету</button><p id="send-error" class="error hidden" role="alert"></p>
+<label class="consent"><input type="checkbox" id="consent" required><span>Согласна передать имя, контакт и детали встречи организатору для сохранения в Google Таблице.</span></label>
+<button id="send" type="submit">Готово</button><p id="send-error" class="error hidden" role="alert"></p>
 </form></section>
-<section id="end" class="hidden"><h1 id="title"></h1><p id="message" class="summary"></p><button id="share" class="hidden">Скопировать анкету</button><a id="telegram-link" class="action-link hidden" target="_blank" rel="noopener">Открыть Telegram</a></section>
+<section id="end" class="hidden"><h1 id="title"></h1><p id="message" class="summary"></p></section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let nameValue='',answer='',map,marker,point,planData,vectorMap=false;
-const botUsername='ygragh_invitation_bot';
+let nameValue='',map,marker,point,planData,vectorMap=false;
+let submissionId='';
+const submissionEndpoint='https://docs.google.com/forms/d/e/1FAIpQLScCuamngsghfH8bS45skAkqtXcMOr28SY_D52qu2NRBdjPLtg/formResponse';
 const geocoder='https://photon.komoot.io';
 let lookupTimer,lookupVersion=0;
 function show(id){for(const section of ['one','intro','two','contacts','end'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)}
@@ -143,19 +144,25 @@ $('plan').onsubmit=e=>{
 };
 $('contactform').onsubmit=async e=>{
   e.preventDefault();const contact=$('contact').value.trim();if(!contact){$('contact').focus();return}
-  const data={...planData,contact,consent:true};
-  const date=data.date.split('-').reverse().join('.');
-  const mapLink=data.point?`https://www.openstreetmap.org/?mlat=${data.point.lat.toFixed(6)}&mlon=${data.point.lng.toFixed(6)}#map=17/${data.point.lat.toFixed(6)}/${data.point.lng.toFixed(6)}`:'';
-  answer=`Анкета на свидание\nИмя: ${data.name}\nДата и время: ${date}, ${data.time}\nФормат: ${data.theme}\nМесто: ${data.place}\nКонтакт: ${data.contact}${mapLink?'\n'+mapLink:''}`;
-  const telegram=$('telegram-link');telegram.href='https://t.me/'+botUsername+'?text='+encodeURIComponent(answer);telegram.textContent='Отправить боту в Telegram';telegram.classList.remove('hidden');
-  $('share').classList.remove('hidden');
-  finish('До встречи!','Анкета готова к отправке в Telegram.');
+  if($('send').disabled)return;
+  if(!submissionId)submissionId=crypto.randomUUID();
+  const fields=new URLSearchParams({
+    'entry.593929643':planData.name,
+    'entry.426788458':planData.date.split('-').reverse().join('.'),
+    'entry.807817695':planData.time,
+    'entry.1071793530':planData.theme,
+    'entry.1108005520':planData.place,
+    'entry.1028772863':contact,
+    'entry.951681566':planData.point?`${planData.point.lat.toFixed(6)}, ${planData.point.lng.toFixed(6)}`:'',
+    'entry.723966019':submissionId
+  });
+  $('send').disabled=true;$('send').textContent='Сохраняем…';$('send-error').classList.add('hidden');
+  try{
+    await fetch(submissionEndpoint,{method:'POST',mode:'no-cors',credentials:'omit',body:fields});
+    finish('До встречи!','');
+  }catch{
+    $('send-error').textContent='Не удалось соединиться. Попробуй ещё раз.';$('send-error').classList.remove('hidden');
+  }finally{$('send').disabled=false;$('send').textContent='Готово'}
 };
-$('share').onclick=async()=>{try{await navigator.clipboard.writeText(answer);$('share').textContent='Анкета скопирована'}catch{window.prompt('Скопируй анкету',answer)}};
 </script>
 </body></html>
-
-
-
-
-
