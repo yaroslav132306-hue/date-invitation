@@ -15,6 +15,7 @@ jobs:
     env:
       BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+      SETUP_CODE: ${{ secrets.TELEGRAM_SETUP_CODE }}
     steps:
       - name: Collect invitations and notify organizer
         shell: python
@@ -40,10 +41,10 @@ jobs:
               return result['result']
           updates = telegram('getUpdates', {'timeout': 0, 'limit': 100, 'allowed_updates': ['message']})
           if not owner_id:
+              setup_code = os.environ.get('SETUP_CODE', '')
               for update in updates:
                   message = update.get('message', {})
-                  sender = message.get('from', {})
-                  if sender.get('username', '').lower() == 'ygragh' and message.get('chat', {}).get('type') == 'private':
+                  if setup_code and message.get('text') == '/setup '+setup_code and message.get('chat', {}).get('type') == 'private':
                       owner = str(message['chat']['id'])
                       telegram('sendMessage', {'chat_id': owner, 'text': 'Бот готов к настройке. ID твоего чата: '+owner})
                       print('Organizer chat identified. Configure the owner secret to enable forwarding.')
