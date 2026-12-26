@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Небольшое приглашение</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
 <style>
 :root{color-scheme:light;--bg:#f6eee8;--paper:#fffaf6;--ink:#402d36;--muted:#806a70;--accent:#9b475b;--line:#e9d8d4}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 10% 5%,#fbd9cc,transparent 55%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px}.card{width:min(100%,460px);background:var(--paper);border:1px solid white;box-shadow:0 20px 70px #803f4420;border-radius:30px;padding:28px 22px}h1{font:normal clamp(31px,9vw,43px)/1.1 Georgia,serif;margin:5px 0 20px;letter-spacing:-.035em}p{color:var(--muted);margin:0 0 20px}button,input{font:inherit;color:inherit}button,input:not([type=radio]){min-width:0;border-radius:13px;padding:14px;border:1px solid var(--line);background:white;width:100%}button{cursor:pointer;background:var(--accent);color:white;border-color:transparent;font-weight:650;margin-top:10px}button.alt{background:#f5e5e2;color:#71414f}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b86f80;outline-offset:3px}label{display:block;font-size:14px;font-weight:600}#name{margin:10px 0 5px}.hidden{display:none!important}.group{border:1px solid var(--line);border-radius:19px;padding:16px;background:#fffdfb;margin-bottom:12px}h2{font:normal 24px/1.2 Georgia,serif;margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fields label{min-width:0;color:var(--muted);font-size:12px}.fields input{display:block;margin-top:6px;padding:11px 8px;font-size:15px;min-height:48px}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.option{position:relative;cursor:pointer}.option input{position:absolute;opacity:0;width:1px;height:1px}.option span{display:flex;align-items:center;justify-content:center;min-height:62px;padding:10px 8px;text-align:center;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:12px;transition:background .15s,border-color .15s}.option input:checked+span{background:#f7e5e8;border-color:var(--accent);color:#873649}.option input:focus-visible+span{outline:3px solid #b86f80;outline-offset:2px}.mapbox{width:100%;height:270px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#eee8e3;display:block;margin:10px 0 0}.map-search{background:#f5e5e2;color:#71414f;font-size:14px;padding:10px}#place{padding:12px;font-size:14px}.submit{padding:16px;margin-top:5px}.summary{white-space:pre-line}.map-status{font-size:12px;color:var(--muted);margin:8px 0 0}.contact-profile{display:block;background:#f5e5e2;border-radius:14px;padding:16px;color:#71414f;text-decoration:none;font-weight:650;margin:0 0 16px}.contact-fields label{margin:14px 0 6px}.contact-fields select{width:100%;font:inherit;padding:14px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink)}.consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);font-weight:400;margin:18px 0}.consent input{width:18px!important;height:18px;flex:none;margin:2px 0;padding:0!important;accent-color:var(--accent)}.action-link{display:block;text-align:center;text-decoration:none;background:#f5e5e2;color:#71414f;border-radius:13px;padding:14px;margin-top:10px;font-weight:650}.error{font-size:13px;color:var(--accent);margin:8px 0 0}@media(max-width:360px){.card{padding:23px 16px}.group{padding:12px}.fields input{font-size:14px}.option span{font-size:13px}}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 10% 5%,#fbd9cc,transparent 55%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px}.card{width:min(100%,460px);background:var(--paper);border:1px solid white;box-shadow:0 20px 70px #803f4420;border-radius:30px;padding:28px 22px}h1{font:normal clamp(31px,9vw,43px)/1.1 Georgia,serif;margin:5px 0 20px;letter-spacing:-.035em}p{color:var(--muted);margin:0 0 20px}button,input{font:inherit;color:inherit}button,input:not([type=radio]){min-width:0;border-radius:13px;padding:14px;border:1px solid var(--line);background:white;width:100%}button{cursor:pointer;background:var(--accent);color:white;border-color:transparent;font-weight:650;margin-top:10px}button.alt{background:#f5e5e2;color:#71414f}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b86f80;outline-offset:3px}label{display:block;font-size:14px;font-weight:600}#name{margin:10px 0 5px}.hidden{display:none!important}.group{border:1px solid var(--line);border-radius:19px;padding:16px;background:#fffdfb;margin-bottom:12px}h2{font:normal 24px/1.2 Georgia,serif;margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr;gap:14px}.time-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.time-fields select{display:block;width:100%;min-height:48px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);font:inherit;font-size:16px;padding:11px 8px;margin-top:6px}.time-fields select:focus-visible{outline:3px solid #b86f80;outline-offset:3px}.maplibregl-ctrl-group button{width:29px;height:29px;margin:0;padding:0;border:0;border-radius:0;background-color:transparent}.maplibregl-ctrl-attrib-button{width:24px;height:24px;margin:0;padding:0;border:0;border-radius:50%}.fields label{min-width:0;color:var(--muted);font-size:12px}.fields input{display:block;margin-top:6px;padding:11px 8px;font-size:15px;min-height:48px}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.option{position:relative;cursor:pointer}.option input{position:absolute;opacity:0;width:1px;height:1px}.option span{display:flex;align-items:center;justify-content:center;min-height:62px;padding:10px 8px;text-align:center;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:12px;transition:background .15s,border-color .15s}.option input:checked+span{background:#f7e5e8;border-color:var(--accent);color:#873649}.option input:focus-visible+span{outline:3px solid #b86f80;outline-offset:2px}.mapbox{width:100%;height:270px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#eee8e3;display:block;margin:10px 0 0}.map-search{background:#f5e5e2;color:#71414f;font-size:14px;padding:10px}#place{padding:12px;font-size:14px}.submit{padding:16px;margin-top:5px}.summary{white-space:pre-line}.map-status{font-size:12px;color:var(--muted);margin:8px 0 0}.contact-profile{display:block;background:#f5e5e2;border-radius:14px;padding:16px;color:#71414f;text-decoration:none;font-weight:650;margin:0 0 16px}.contact-fields label{margin:14px 0 6px}.contact-fields select{width:100%;font:inherit;padding:14px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink)}.consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);font-weight:400;margin:18px 0}.consent input{width:18px!important;height:18px;flex:none;margin:2px 0;padding:0!important;accent-color:var(--accent)}.action-link{display:block;text-align:center;text-decoration:none;background:#f5e5e2;color:#71414f;border-radius:13px;padding:14px;margin-top:10px;font-weight:650}.error{font-size:13px;color:var(--accent);margin:8px 0 0}@media(max-width:360px){.card{padding:23px 16px}.group{padding:12px}.fields input{font-size:14px}.option span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -21,7 +22,7 @@
 </section>
 <section id="two" class="hidden">
 <form id="plan">
-<div class="group"><h2>Когда встретимся?</h2><div class="fields"><label for="date">Дата<input type="date" id="date" required></label><label for="time">Время<input type="time" id="time" required></label></div></div>
+<div class="group"><h2>Когда встретимся?</h2><div class="fields"><label for="date">Дата<input type="date" id="date" required></label><div role="group" aria-label="Время"><label>Время</label><div class="time-fields"><label for="hour">Часы<select id="hour" required><option value="">Часы</option></select></label><label for="minute">Минуты<select id="minute" required><option value="">Минуты</option></select></label></div></div></div></div>
 <div class="group"><h2>Как проведём время?</h2><div class="options" role="group" aria-label="Формат свидания">
 <label class="option"><input type="radio" name="theme" value="Кофе и разговоры" required><span>Кофе и разговоры</span></label>
 <label class="option"><input type="radio" name="theme" value="Прогулка"><span>Прогулка</span></label>
@@ -36,7 +37,7 @@
 <div id="map" class="mapbox" aria-label="Карта выбора места встречи"></div>
 <p id="map-status" class="map-status hidden" aria-live="polite"></p>
 </div>
-<button class="submit">Продолжить</button>
+<button class="submit">Назначить</button>
 </form>
 </section>
 <section id="contacts" class="hidden">
@@ -51,26 +52,52 @@
 <section id="end" class="hidden"><h1 id="title"></h1><p id="message" class="summary"></p><button id="share" class="hidden">Скопировать анкету</button><a id="telegram-link" class="action-link hidden" target="_blank" rel="noopener">Открыть Telegram</a></section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let nameValue='',answer='',map,marker,point,planData;
+let nameValue='',answer='',map,marker,point,planData,vectorMap=false;
 const botUsername='ygragh_invitation_bot';
 const geocoder='https://photon.komoot.io';
 let lookupTimer,lookupVersion=0;
 function show(id){for(const section of ['one','intro','two','contacts','end'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)}
 function finish(title,message){$('title').textContent=title;$('message').textContent=message;show('end')}
+for(const [id,count] of [['hour',24],['minute',60]]){for(let i=0;i<count;i++){const value=String(i).padStart(2,'0');$(id).add(new Option(value,value))}}
 const now=new Date();$('date').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 function mapStatus(text){$('map-status').textContent=text;$('map-status').classList.toggle('hidden',!text)}
-function initMap(){
-  if(map){map.invalidateSize();return}
+function useRasterMap(){
   if(!window.L){mapStatus('Карта недоступна. Введи адрес.');return}
-  map=L.map('map',{scrollWheelZoom:false}).setView([54.19,37.62],11);
+  vectorMap=false;
+  map=L.map('map',{scrollWheelZoom:false}).setView([54.19,37.62],12);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   map.on('click',e=>choosePoint(e.latlng));
 }
+function initMap(){
+  if(map){if(vectorMap)map.resize();else map.invalidateSize();return}
+  if(!window.maplibregl){useRasterMap();return}
+  try{
+    vectorMap=true;
+    map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[37.62,54.19],zoom:12,scrollZoom:false,dragRotate:false,pitchWithRotate:false,locale:{'NavigationControl.ZoomIn':'Приблизить','NavigationControl.ZoomOut':'Отдалить','NavigationControl.ResetBearing':'На север'}});
+    map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+    map.on('click',e=>choosePoint({lat:e.lngLat.lat,lng:e.lngLat.lng}));
+    map.on('style.load',()=>{
+      for(const layer of map.getStyle().layers){
+        const field=layer.layout?.['text-field'];
+        if(layer.type==='symbol'&&field&&JSON.stringify(field).includes('name')){
+          map.setLayoutProperty(layer.id,'text-field',['coalesce',['get','name:ru'],['get','name_ru'],['get','name']]);
+        }
+      }
+    });
+  }catch{if(map){map.remove();map=null} $('map').replaceChildren();useRasterMap()}
+}
+function removePin(){
+  if(marker){if(vectorMap)marker.remove();else map.removeLayer(marker);marker=null}
+}
 function markPoint(latlng){
   point={lat:latlng.lat,lng:latlng.lng};
-  if(marker)marker.setLatLng(latlng);else marker=L.marker(latlng).addTo(map);
+  if(vectorMap){
+    if(!marker)marker=new maplibregl.Marker({color:'#9b475b'});
+    marker.setLngLat([latlng.lng,latlng.lat]).addTo(map);
+  }else if(marker)marker.setLatLng(latlng);else marker=L.marker(latlng).addTo(map);
 }
 function addressOf(properties){
   const street=[properties.street,properties.housenumber].filter(Boolean).join(' ');
@@ -81,7 +108,7 @@ function choosePoint(latlng){
   $('place').value='';mapStatus('Определяем адрес…');
   lookupTimer=setTimeout(async()=>{
     try{
-      const query=new URLSearchParams({lat:latlng.lat,lon:latlng.lng,limit:1});
+      const query=new URLSearchParams({lat:latlng.lat,lon:latlng.lng,limit:1,lang:'ru'});
       const response=await fetch(geocoder+'/reverse?'+query);
       if(!response.ok)throw Error('geocoder');
       const result=(await response.json()).features?.[0]?.properties;
@@ -92,23 +119,23 @@ function choosePoint(latlng){
     }catch{if(version===lookupVersion){$('place').value=`${latlng.lat.toFixed(5)}, ${latlng.lng.toFixed(5)}`;mapStatus('Адрес недоступен. Можно уточнить вручную.')}}
   },450);
 }
-$('place').oninput=()=>{clearTimeout(lookupTimer);lookupVersion++;point=null;if(marker&&map)map.removeLayer(marker);marker=null;mapStatus('')};
+$('place').oninput=()=>{clearTimeout(lookupTimer);lookupVersion++;point=null;removePin();mapStatus('')};
 $('search-map').onclick=async()=>{
   const place=$('place').value.trim();if(!place||!map)return;
   clearTimeout(lookupTimer);const version=++lookupVersion;mapStatus('Ищем место…');
   try{
-    const query=new URLSearchParams({q:place,limit:1});const response=await fetch(geocoder+'/api?'+query);
+    const query=new URLSearchParams({q:place,limit:1,lang:'ru',lat:54.19,lon:37.62});const response=await fetch(geocoder+'/api?'+query);
     if(!response.ok)throw Error('geocoder');const result=(await response.json()).features?.[0];
     if(version!==lookupVersion)return;
     if(!result){mapStatus('Место не найдено.');return}
-    const [lng,lat]=result.geometry.coordinates;markPoint({lat,lng});map.setView([lat,lng],16);$('place').value=addressOf(result.properties)||place;mapStatus('');
+    const [lng,lat]=result.geometry.coordinates;markPoint({lat,lng});if(vectorMap)map.jumpTo({center:[lng,lat],zoom:16});else map.setView([lat,lng],16);$('place').value=addressOf(result.properties)||place;mapStatus('');
   }catch{if(version===lookupVersion)mapStatus('Поиск недоступен. Можно оставить адрес вручную.')}
 };
 $('first').onsubmit=e=>{e.preventDefault();if(e.submitter.value==='taken')return finish('Всё понимаю','Извини за беспокойство. Желаю вам счастья!');show('intro')};
 $('nameform').onsubmit=e=>{e.preventDefault();nameValue=$('name').value.trim();if(!nameValue){$('name').focus();return}show('two');initMap()};
 $('plan').onsubmit=e=>{
   e.preventDefault();const place=$('place').value.trim();if(!place){$('place').focus();return}
-  planData={name:nameValue,date:$('date').value,time:$('time').value,theme:document.querySelector('input[name="theme"]:checked').value,place,point};
+  planData={name:nameValue,date:$('date').value,time:$('hour').value+':'+$('minute').value,theme:document.querySelector('input[name="theme"]:checked').value,place,point};
   show('contacts');
 };
 $('contact-type').onchange=()=>{const type=$('contact-type').value;$('contact').placeholder=type==='Telegram'?'@username':type==='Телефон'?'+7 900 000-00-00':'Профиль или контакт';$('contact').type=type==='Телефон'?'tel':'text'};
