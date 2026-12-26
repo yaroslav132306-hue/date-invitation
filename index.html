@@ -99,6 +99,16 @@ function markPoint(latlng){
     marker.setLngLat([latlng.lng,latlng.lat]).addTo(map);
   }else if(marker)marker.setLatLng(latlng);else marker=L.marker(latlng).addTo(map);
 }
+async function geocode(path,query){
+  for(const lang of ['ru','']){
+    if(lang)query.set('lang',lang);else query.delete('lang');
+    try{
+      const response=await fetch(geocoder+path+'?'+query);
+      if(response.ok){const feature=(await response.json()).features?.[0];if(feature)return feature}
+    }catch{}
+  }
+  return null;
+}
 function addressOf(properties){
   const street=[properties.street,properties.housenumber].filter(Boolean).join(' ');
   return [...new Set([properties.name,street,properties.city||properties.town||properties.village||properties.county,properties.state].filter(Boolean))].join(', ');
@@ -109,9 +119,7 @@ function choosePoint(latlng){
   lookupTimer=setTimeout(async()=>{
     try{
       const query=new URLSearchParams({lat:latlng.lat,lon:latlng.lng,limit:1,lang:'ru'});
-      const response=await fetch(geocoder+'/reverse?'+query);
-      if(!response.ok)throw Error('geocoder');
-      const result=(await response.json()).features?.[0]?.properties;
+      const result=(await geocode('/reverse',query))?.properties;
       if(version!==lookupVersion)return;
       const address=result&&addressOf(result);
       $('place').value=address||`${latlng.lat.toFixed(5)}, ${latlng.lng.toFixed(5)}`;
@@ -124,8 +132,7 @@ $('search-map').onclick=async()=>{
   const place=$('place').value.trim();if(!place||!map)return;
   clearTimeout(lookupTimer);const version=++lookupVersion;mapStatus('Ищем место…');
   try{
-    const query=new URLSearchParams({q:place,limit:1,lang:'ru',lat:54.19,lon:37.62});const response=await fetch(geocoder+'/api?'+query);
-    if(!response.ok)throw Error('geocoder');const result=(await response.json()).features?.[0];
+    const query=new URLSearchParams({q:place,limit:1,lang:'ru',lat:54.19,lon:37.62});const result=await geocode('/api',query);
     if(version!==lookupVersion)return;
     if(!result){mapStatus('Место не найдено.');return}
     const [lng,lat]=result.geometry.coordinates;markPoint({lat,lng});if(vectorMap)map.jumpTo({center:[lng,lat],zoom:16});else map.setView([lat,lng],16);$('place').value=addressOf(result.properties)||place;mapStatus('');
@@ -152,4 +159,7 @@ $('contactform').onsubmit=async e=>{
 $('share').onclick=async()=>{try{await navigator.clipboard.writeText(answer);$('share').textContent='Анкета скопирована'}catch{window.prompt('Скопируй анкету',answer)}};
 </script>
 </body></html>
+
+
+
 
