@@ -1,0 +1,66 @@
+name: Telegram invitations
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: telegram-invitation-poll
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+    steps:
+      - name: Collect invitations and notify organizer
+        shell: python
+        run: |
+          import json, os, urllib.request, urllib.error
+          token = os.environ['BOT_TOKEN']
+          owner_id = os.environ.get('OWNER_CHAT_ID', '').strip()
+          if not token:
+              raise SystemExit('Telegram bot token is missing.')
+          def telegram(method, data):
+              request = urllib.request.Request(
+                  f'https://api.telegram.org/bot{token}/{method}',
+                  data=json.dumps(data).encode(),
+                  headers={'Content-Type': 'application/json'},
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      result = json.load(response)
+              except (urllib.error.URLError, TimeoutError):
+                  raise SystemExit('Telegram request failed.') from None
+              if not result.get('ok'):
+                  raise SystemExit('Telegram returned an error.')
+              return result['result']
+          updates = telegram('getUpdates', {'timeout': 0, 'limit': 100, 'allowed_updates': ['message']})
+          if not owner_id:
+              for update in updates:
+                  message = update.get('message', {})
+                  sender = message.get('from', {})
+                  if sender.get('username', '').lower() == 'ygragh' and message.get('chat', {}).get('type') == 'private':
+                      owner = str(message['chat']['id'])
+                      telegram('sendMessage', {'chat_id': owner, 'text': 'Бот готов к настройке. ID твоего чата: '+owner})
+                      print('Organizer chat identified. Configure the owner secret to enable forwarding.')
+                      break
+              else:
+                  print('Waiting for the organizer to start the bot.')
+              raise SystemExit(0)
+          for update in updates:
+              message = update.get('message', {})
+              chat = message.get('chat', {})
+              text = message.get('text', '')
+              if chat.get('type') == 'private' and text:
+                  chat_id = str(chat['id'])
+                  if text.startswith('/start'):
+                      telegram('sendMessage', {'chat_id': chat_id, 'text': 'Пришли заполненную анкету из сайта. Она будет передана организатору.'})
+                  elif text.startswith('Анкета на свидание\n') and len(text) <= 3000:
+                      telegram('sendMessage', {'chat_id': owner_id, 'text': text, 'link_preview_options': {'is_disabled': True}})
+                      telegram('sendMessage', {'chat_id': chat_id, 'text': 'Анкета передана. Спасибо!'})
+              telegram('getUpdates', {'offset': update['update_id'] + 1, 'timeout': 0, 'limit': 1, 'allowed_updates': ['message']})
+          print('Polling complete.')
