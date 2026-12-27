@@ -19,6 +19,13 @@
 #no{width:100%;touch-action:manipulation}
 #no.running{position:fixed;z-index:10;margin:0;width:min(116px,35vw);transition:left .16s ease-out,top .16s ease-out}
 @media(prefers-reduced-motion:reduce){#no.running{transition:none}}
+.note{text-align:center;padding:16px 8px 24px}
+.note p,.contact-fields p{font-size:15px;margin-bottom:12px}
+.note a{color:var(--accent);text-decoration:none}
+.note .phone{font:24px Georgia,serif}
+.note div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.note div a{flex:1 0 auto;padding:12px 8px;background:#f5e5e2;border-radius:13px;font-size:14px;font-weight:600}
+.note a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -53,13 +60,19 @@
 <div id="map" class="mapbox" aria-label="Карта выбора места встречи"></div>
 <p id="map-status" class="map-status hidden" aria-live="polite"></p>
 </div>
-<button class="submit">Назначить</button>
-</form>
-</section>
-<section id="contacts" class="hidden">
-<h1>Оставишь свой контакт?</h1><p>Номер телефона, Telegram или ВКонтакте — как тебе удобнее.</p><form id="contactform" class="contact-fields"><input id="contact" aria-label="Твой контакт" required maxlength="120" placeholder="Номер телефона, @username или ссылка" autocomplete="off">
+<aside class="note">
+<h2>Есть идея для свидания?</h2>
+<p>Позвони или напиши мне. Буду рад услышать твою идею и вместе придумать что-нибудь особенное ♡</p>
+<a class="phone" href="tel:+79207726075">8 (920) 772-60-75</a>
+<div><a href="tel:+79207726075">Позвонить</a><a href="sms:+79207726075">Написать СМС</a></div>
+</aside>
+<div class="group contact-fields">
+<h2>Как с тобой связаться?</h2>
+<p>Оставь номер телефона, Telegram или ВКонтакте, чтобы я мог уточнить детали встречи.</p>
+<input id="contact" aria-label="Твой контакт" required maxlength="120" placeholder="Номер телефона, @username или ссылка" autocomplete="off">
 <label class="consent"><input type="checkbox" id="consent" required><span>Согласна передать имя, контакт и детали встречи организатору для сохранения в Google Таблице.</span></label>
-<button id="send" type="submit">Готово</button><p id="send-error" class="error hidden" role="alert"></p>
+</div>
+<button class="submit" id="send" type="submit">Готово</button><p id="send-error" class="error hidden" role="alert"></p>
 </form></section>
 <section id="end" class="hidden"><h1 id="title"></h1><p id="message" class="summary"></p></section>
 </main>
@@ -72,7 +85,7 @@ let submissionId='';
 const submissionEndpoint='https://docs.google.com/forms/d/e/1FAIpQLScCuamngsghfH8bS45skAkqtXcMOr28SY_D52qu2NRBdjPLtg/formResponse';
 const geocoder='https://photon.komoot.io';
 let lookupTimer,lookupVersion=0;
-function show(id){for(const section of ['one','intro','invite','two','contacts','end'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)}
+function show(id){for(const section of ['one','intro','invite','two','end'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)}
 function finish(title,message){$('title').textContent=title;$('message').textContent=message;show('end')}
 for(const [id,count] of [['hour',24],['minute',60]]){for(let i=0;i<count;i++){const value=String(i).padStart(2,'0');$(id).add(new Option(value,value))}}
 const now=new Date();$('date').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
@@ -190,13 +203,11 @@ $('yes').onclick=()=>{
   show('two');
   initMap();
 };
+$('plan').addEventListener('formdata',e=>e.formData.delete('theme'));
 $('plan').onsubmit=e=>{
   e.preventDefault();const place=$('place').value.trim();if(!place){$('place').focus();return}
   planData={name:nameValue,date:$('date').value,time:$('hour').value+':'+$('minute').value,theme:document.querySelector('input[name="theme"]:checked').value,place,point};
-  show('contacts');
-};
-$('contactform').onsubmit=e=>{
-  e.preventDefault();const contact=$('contact').value.trim();if(!contact){$('contact').focus();return}
+  const contact=$('contact').value.trim();if(!contact){$('contact').focus();return}
   if($('send').disabled)return;
   if(!submissionId)submissionId=crypto.randomUUID?.() ||
     Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
@@ -216,7 +227,7 @@ $('contactform').onsubmit=e=>{
     return;
   }
   // Google Forms displays its own confirmation or validation errors.
-  const form=$('contactform');
+  const form=$('plan');
   form.method='post';
   form.action=submissionEndpoint;
   form.querySelectorAll('input[type=hidden]').forEach(field=>field.remove());
@@ -233,6 +244,7 @@ $('contactform').onsubmit=e=>{
   form.submit();
 };
 window.addEventListener('pageshow',()=>{
+
   $('send').disabled=false;
   $('send').textContent='Готово';
 });
