@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Небольшое приглашение</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
@@ -20,12 +21,11 @@
 #no.running{position:fixed;z-index:10;margin:0;width:min(116px,35vw);transition:left .16s ease-out,top .16s ease-out}
 @media(prefers-reduced-motion:reduce){#no.running{transition:none}}
 .note{text-align:center;padding:16px 8px 24px}
-.note p,.contact-fields p{font-size:15px;margin-bottom:12px}
-.note a{color:var(--accent);text-decoration:none}
-.note .phone{font:24px Georgia,serif}
-.note div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.note div a{flex:1 0 auto;padding:12px 8px;background:#f5e5e2;border-radius:13px;font-size:14px;font-weight:600}
-.note a:hover{text-decoration:underline}
+.note p{font-size:15px;margin-bottom:8px}
+.phone{font:24px Georgia,serif;color:var(--accent)}
+#wish{display:block;width:100%;font:inherit;color:inherit;padding:12px;border:1px solid var(--line);border-radius:13px;resize:vertical}
+#wish:focus{outline:2px solid var(--accent)}
+.summary{white-space:pre-line;overflow-wrap:anywhere}
 .units,.clock{display:grid;grid-template-columns:1fr 1fr;text-align:center}
 .units{font-size:14px;font-weight:600;margin-bottom:7px}
 .clock{position:relative;border:1px solid var(--line);border-radius:18px;background:white;color:var(--accent)}
@@ -71,25 +71,22 @@
 <label class="option"><input type="radio" name="theme" value="Сюрприз"><span>Сюрприз</span></label>
 <label class="option"><input type="radio" name="theme" value="Решим вместе"><span>Решим вместе</span></label>
 </div></div>
+<div class="group"><h2><label for="wish" style="font:inherit">Хочешь оставить сообщение?</label></h2>
+<textarea id="wish" rows="3" maxlength="500" placeholder="Твои идеи или пожелания (необязательно)"></textarea></div>
 <div class="group"><h2>Где встретимся?</h2>
 <input id="place" aria-label="Название места или адрес" placeholder="Название места или адрес" required maxlength="200" autocomplete="off">
 <button type="button" class="map-search" id="search-map">Найти на карте</button>
 <div id="map" class="mapbox" aria-label="Карта выбора места встречи"></div>
 <p id="map-status" class="map-status hidden" aria-live="polite"></p>
 </div>
+<label class="consent"><input type="checkbox" id="consent" required><span>Согласна передать Ярику имя, детали встречи и сообщение для сохранения в Google Таблице.</span></label>
+<button class="submit" id="send" type="submit">Назначить место встречи</button>
+<p id="send-error" class="error hidden" role="alert"></p>
 <aside class="note">
-<h2>Есть идея для свидания?</h2>
-<p>Позвони или напиши мне. Буду рад услышать твою идею и вместе придумать что-нибудь особенное ♡</p>
-<a class="phone" href="tel:+79207726075">8 (920) 772-60-75</a>
-<div><a href="tel:+79207726075">Позвонить</a><a href="sms:+79207726075">Написать СМС</a></div>
+<h2>Есть своя идея?</h2>
+<p>Если захочешь обсудить её со мной, можешь позвонить или написать. Буду рад ♡</p>
+<span class="phone">8 (920) 772-60-75</span>
 </aside>
-<div class="group contact-fields">
-<h2>Как с тобой связаться?</h2>
-<p>Оставь номер телефона, Telegram или ВКонтакте, чтобы я мог уточнить детали встречи.</p>
-<input id="contact" aria-label="Твой контакт" required maxlength="120" placeholder="Номер телефона, @username или ссылка" autocomplete="off">
-<label class="consent"><input type="checkbox" id="consent" required><span>Согласна передать имя, контакт и детали встречи организатору для сохранения в Google Таблице.</span></label>
-</div>
-<button class="submit" id="send" type="submit">Готово</button><p id="send-error" class="error hidden" role="alert"></p>
 </form></section>
 <section id="end" class="hidden"><h1 id="title"></h1><p id="message" class="summary"></p></section>
 </main>
@@ -258,11 +255,10 @@ $('yes').onclick=()=>{
   setupWheel('minute',60,0);
   initMap();
 };
-$('plan').addEventListener('formdata',e=>e.formData.delete('theme'));
-$('plan').onsubmit=e=>{
+$('plan').onsubmit=async e=>{
   e.preventDefault();const place=$('place').value.trim();if(!place){$('place').focus();return}
   planData={name:nameValue,date:$('date').value,time:$('hour').value+':'+$('minute').value,theme:document.querySelector('input[name="theme"]:checked').value,place,point};
-  const contact=$('contact').value.trim();if(!contact){$('contact').focus();return}
+  const wish=$('wish').value.trim().replace(/\s+/g,' ');
   if($('send').disabled)return;
   if(!submissionId)submissionId=crypto.randomUUID?.() ||
     Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
@@ -272,7 +268,7 @@ $('plan').onsubmit=e=>{
     'entry.807817695':planData.time,
     'entry.1071793530':planData.theme,
     'entry.1108005520':planData.place,
-    'entry.1028772863':contact,
+    'entry.1028772863':wish?'Сообщение: '+wish:'Без сообщения',
     'entry.951681566':planData.point?`${planData.point.lat.toFixed(6)}, ${planData.point.lng.toFixed(6)}`:'',
     'entry.723966019':submissionId
   });
@@ -281,27 +277,24 @@ $('plan').onsubmit=e=>{
     $('send-error').classList.remove('hidden');
     return;
   }
-  // Google Forms displays its own confirmation or validation errors.
-  const form=$('plan');
-  form.method='post';
-  form.action=submissionEndpoint;
-  form.querySelectorAll('input[type=hidden]').forEach(field=>field.remove());
-  for(const [name,value] of fields){
-    const field=document.createElement('input');
-    field.type='hidden';
-    field.name=name;
-    field.value=value;
-    form.append(field);
-  }
+  const send=$('send');
+  const caption=send.textContent;
   $('send-error').classList.add('hidden');
-  $('send').disabled=true;
-  $('send').textContent='Отправляем…';
-  form.submit();
+  send.disabled=true;
+  send.textContent='Отправляем…';
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    await fetch(submissionEndpoint,{method:'POST',body:fields,mode:'no-cors',credentials:'omit',signal:controller.signal});
+    finish('До встречи! ♡',fields.get('entry.426788458')+' в '+planData.time+'\n'+planData.theme+'\n'+place);
+  }catch{
+    $('send-error').textContent='Не удалось подтвердить отправку. Проверь соединение и попробуй ещё раз.';
+    $('send-error').classList.remove('hidden');
+  }finally{
+    clearTimeout(timeout);
+    send.disabled=false;
+    send.textContent=caption;
+  }
 };
-window.addEventListener('pageshow',()=>{
-
-  $('send').disabled=false;
-  $('send').textContent='Готово';
-});
 </script>
 </body></html>
