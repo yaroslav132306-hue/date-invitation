@@ -195,10 +195,11 @@ $('plan').onsubmit=e=>{
   planData={name:nameValue,date:$('date').value,time:$('hour').value+':'+$('minute').value,theme:document.querySelector('input[name="theme"]:checked').value,place,point};
   show('contacts');
 };
-$('contactform').onsubmit=async e=>{
+$('contactform').onsubmit=e=>{
   e.preventDefault();const contact=$('contact').value.trim();if(!contact){$('contact').focus();return}
   if($('send').disabled)return;
-  if(!submissionId)submissionId=crypto.randomUUID();
+  if(!submissionId)submissionId=crypto.randomUUID?.() ||
+    Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
   const fields=new URLSearchParams({
     'entry.593929643':planData.name,
     'entry.426788458':planData.date.split('-').reverse().join('.'),
@@ -209,13 +210,31 @@ $('contactform').onsubmit=async e=>{
     'entry.951681566':planData.point?`${planData.point.lat.toFixed(6)}, ${planData.point.lng.toFixed(6)}`:'',
     'entry.723966019':submissionId
   });
-  $('send').disabled=true;$('send').textContent='Сохраняем…';$('send-error').classList.add('hidden');
-  try{
-    await fetch(submissionEndpoint,{method:'POST',mode:'no-cors',credentials:'omit',body:fields});
-    finish('До встречи!','');
-  }catch{
-    $('send-error').textContent='Не удалось соединиться. Попробуй ещё раз.';$('send-error').classList.remove('hidden');
-  }finally{$('send').disabled=false;$('send').textContent='Готово'}
+  if(!navigator.onLine){
+    $('send-error').textContent='Нет подключения к интернету. Подключись и попробуй ещё раз.';
+    $('send-error').classList.remove('hidden');
+    return;
+  }
+  // Google Forms displays its own confirmation or validation errors.
+  const form=$('contactform');
+  form.method='post';
+  form.action=submissionEndpoint;
+  form.querySelectorAll('input[type=hidden]').forEach(field=>field.remove());
+  for(const [name,value] of fields){
+    const field=document.createElement('input');
+    field.type='hidden';
+    field.name=name;
+    field.value=value;
+    form.append(field);
+  }
+  $('send-error').classList.add('hidden');
+  $('send').disabled=true;
+  $('send').textContent='Отправляем…';
+  form.submit();
 };
+window.addEventListener('pageshow',()=>{
+  $('send').disabled=false;
+  $('send').textContent='Готово';
+});
 </script>
 </body></html>
