@@ -79,8 +79,8 @@
 <div id="map" class="mapbox" aria-label="Карта выбора места встречи"></div>
 <p id="map-status" class="map-status hidden" aria-live="polite"></p>
 </div>
-<label class="consent"><input type="checkbox" id="consent" required><span>Согласна передать Ярику имя, детали встречи и сообщение для сохранения в Google Таблице.</span></label>
-<button class="submit" id="send" type="submit">Назначить место встречи</button>
+<button class="submit" id="send" type="submit" aria-describedby="privacy">Назначить встречу</button>
+<p id="privacy" style="font-size:14px;text-align:center;margin:10px 0">Нажимая «Назначить встречу», ты соглашаешься на обработку персональных данных для организации встречи. Ярик получит твоё имя, детали встречи и сообщение. Они сохранятся в Google Таблице.</p>
 <p id="send-error" class="error hidden" role="alert"></p>
 <aside class="note">
 <h2>Есть своя идея?</h2>
