@@ -41,17 +41,13 @@
 </head>
 <body>
 <main class="card">
-<section id="one">
-<h1>Привет!<br>У тебя есть молодой человек?</h1>
-<form id="first"><button name="status" value="single">Нет, я свободна</button><button class="alt" name="status" value="taken">Да, есть</button></form>
-</section>
-<section id="intro" class="hidden">
+<section id="intro">
 <h1>Привет!<br>Меня зовут <em>Ярик</em></h1>
 <form id="nameform"><label for="name">А как мне тебя называть?</label><input id="name" aria-label="Твоё имя" required maxlength="60" autocomplete="given-name" placeholder="Твоё имя"><button>Продолжить</button></form>
 </section>
 <section id="invite" class="hidden">
 <p>Приятно познакомиться, <span id="guest"></span>!</p>
-<h1>Пойдёшь со мной<br><em>на свидание?</em></h1>
+<h1>Давай <em>встретимся?</em></h1>
 <div id="answers"><button id="yes">Да, давай!</button><div><button class="alt" id="no">Нет</button></div></div>
 </section>
 <section id="two" class="hidden">
@@ -63,7 +59,7 @@
 <div id="minute" class="wheel" tabindex="0" role="spinbutton" aria-label="Минуты"></div>
 </div></div></div></div>
 
-<div class="group"><h2>Как проведём время?</h2><div class="options" role="group" aria-label="Формат свидания">
+<div class="group"><h2>Как проведём время?</h2><div class="options" role="group" aria-label="Формат встречи">
 <label class="option"><input type="radio" name="theme" value="Кофе и разговоры" required><span>Кофе и разговоры</span></label>
 <label class="option"><input type="radio" name="theme" value="Прогулка"><span>Прогулка</span></label>
 <label class="option"><input type="radio" name="theme" value="Кино"><span>Кино</span></label>
@@ -98,7 +94,7 @@ let submissionId='';
 const submissionEndpoint='https://docs.google.com/forms/d/e/1FAIpQLScCuamngsghfH8bS45skAkqtXcMOr28SY_D52qu2NRBdjPLtg/formResponse';
 const geocoder='https://photon.komoot.io';
 let lookupTimer,lookupVersion=0;
-function show(id){for(const section of ['one','intro','invite','two','end'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)}
+function show(id){for(const section of ['intro','invite','two','end'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)}
 function finish(title,message){$('title').textContent=title;$('message').textContent=message;show('end')}
 function setupWheel(id,count,start){
   const el=$(id),step=44;
@@ -213,7 +209,6 @@ $('search-map').onclick=async()=>{
     const [lng,lat]=result.geometry.coordinates;markPoint({lat,lng});if(vectorMap)map.jumpTo({center:[lng,lat],zoom:16});else map.setView([lat,lng],16);$('place').value=addressOf(result.properties)||place;mapStatus('');
   }catch{if(version===lookupVersion)mapStatus('Поиск недоступен. Можно оставить адрес вручную.')}
 };
-$('first').onsubmit=e=>{e.preventDefault();if(e.submitter.value==='taken')return finish('Всё понимаю','Извини за беспокойство. Желаю вам счастья!');show('intro')};
 $('nameform').onsubmit=e=>{e.preventDefault();nameValue=$('name').value.trim();if(!nameValue){$('name').focus();return}$('guest').textContent=nameValue;show('invite')};
 const no=$('no');
 let timer;
